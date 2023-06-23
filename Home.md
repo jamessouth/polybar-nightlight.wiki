@@ -1,21 +1,68 @@
 ### Usage
 
-Click left/right to move among your various `r:g:b` profiles. 
+Click/scroll to move among your various `r:g:b` profiles in `nightlight.sh`:
+```bash
+#!/usr/bin/env bash
 
-In your module file:
+displays=(eDP-1)
+profiles=(
+	1:1:1
+	1:.97:.94
+	1:.93:.88
+	1:.90:.81
+	1:.86:.73
+	1:.82:.64
+	1:.77:.54
+	1:.71:.42
+	1:.68:.35
+	1:.64:.28
+	1:.59:.18
+	1:.54:.08
+	1:.32:.03
+	1:.18:.01
+)
+
+config="${XDG_DATA_HOME:-$HOME/.local/share}/$(basename "$0" .sh)"
+source "$config"
+len=${#profiles[@]}
+case "$1" in
+	"+" )    new_ind=$((ind+1 > len-1 ? len-1 : ind+1));;
+	"-" )    new_ind=$((ind-1 < 0 ? 0 : ind-1));;
+esac
+new_prof="${profiles[$new_ind]}"
+for display in "${displays[@]}"; do
+	xrandr --output "$display" --gamma "${new_prof}"
+done
+echo "ind=${new_ind}" > "$config"
+echo "${new_prof}"
+```
+
+### In your `config`:
 ```ini
 [module/nightlight]
 include-file = /home/username/.config/polybar/nightlight
+```
+
+### In your `bar`:
+```ini
+modules-left/center/right = ... nightlight ... 
+enable-ipc = true
+```
+
+In your `nightlight` module file/section:
+```ini
 type = custom/ipc
-hook-0 = ~/.config/polybar/scripts/nightlight.sh
-hook-1 = ~/.config/polybar/scripts/nightlight.sh -
-hook-2 = ~/.config/polybar/scripts/nightlight.sh +
-format-prefix = 󰌵 
-format-prefix-padding = 1
-format-padding = 1
+
+#your formatting
+
 initial = 1
-click-left = "#nightlight.hook.1"
-click-right = "#nightlight.hook.2"
+
+hook-0 = bash ~/.config/polybar/nightlight.sh -
+hook-1 = bash ~/.config/polybar/nightlight.sh +
+
+scroll-up = "#nightlight.hook.0"
+scroll-down = "#nightlight.hook.1"
+#also click-left/middle/right, double-click-left/right
 ```
 
 ### Data Persistence with `nightline.sh`:
