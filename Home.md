@@ -1,6 +1,8 @@
 ### Usage
+After downloading the script, update the `displays` and `profiles` arrays:
+* to get your displays, run `xrandr --listmonitors | awk '{print $4}' ORS=' '`
+* each profile is a set of `red:green:blue` gamma output corrections
 
-Click/scroll to move among your various `r:g:b` profiles in `nightlight.sh`:
 ```bash
 #!/usr/bin/env bash
 
@@ -37,16 +39,16 @@ echo "ind=${new_ind}" > "$config"
 echo "${new_prof}"
 ```
 
-### In your `config`:
-```ini
-[module/nightlight]
-include-file = /home/username/.config/polybar/nightlight
-```
-
 ### In your `bar`:
 ```ini
 modules-left/center/right = ... nightlight ... 
 enable-ipc = true
+```
+
+### In your `config`:
+```ini
+[module/nightlight]
+include-file = /home/username/.config/polybar/nightlight
 ```
 
 In your `nightlight` module file/section:
@@ -62,8 +64,7 @@ hook-1 = bash ~/.config/polybar/nightlight.sh +
 
 scroll-up = "#nightlight.hook.0"
 scroll-down = "#nightlight.hook.1"
-#also click-left/middle/right, double-click-left/right
+#also available: click-left/middle/right, double-click-left/right
 ```
+If you have set the `$XDG_DATA_HOME` environment variable, the script will maintain state there in a file called `nightlight`. If not, `~/.local/share/nightlight` is used as a fallback per the [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). To initialize the state file simply restart your window manager or desktop environment to restart polybar. This will silently error the first time since the file is `source`d before it exists but then it will be ok. Click/scroll to move among your various `r:g:b` profiles in `nightlight.sh`.
 
-### Data Persistence with `nightline.sh`:
-On the initial run, hook-0 is called (with no arg). If available, the script will use the value in `$XDG_DATA_HOME/nightlight`. Otherwise, it will use the last element of the `profiles` array and write the previously mentioned state file.
