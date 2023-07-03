@@ -1,3 +1,3 @@
-### [けọṃẹ](https://github.com/jamessouth/polybar-nightlight/wiki)
-* ### [くṛọṇ](https://github.com/jamessouth/polybar-nightlight/wiki/Cron)
-* ### [ゔỵṣṭẹṃḌ](https://github.com/jamessouth/polybar-nightlight/wiki/SystemD)
+### け [Home](https://github.com/jamessouth/polybar-nightlight/wiki)
+* ### く [Cron](https://github.com/jamessouth/polybar-nightlight/wiki/Cron)
+* ### ゔ [SystemD](https://github.com/jamessouth/polybar-nightlight/wiki/SystemD)

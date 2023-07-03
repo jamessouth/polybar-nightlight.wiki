@@ -1,16 +1,18 @@
 ### Automate with cron
-You can automate this module with [cron](https://wiki.archlinux.org/title/cron) to modify the night shift effect on a schedule. If you already have some cron jobs you can run
+You can automate this module with [cron](https://wiki.archlinux.org/title/cron) to change the gamma output profile on a schedule.
+
+Check your `crontab` with `crontab -l`.
+
+If it returns your existing `crontab`, run the following command to append to it; if it returns `no crontab for [your username]`, remove the first line. 
 ```bash
-crontab -l > tempcron && \
-echo "XDG_RUNTIME_DIR=/run/user/1000" >> tempcron && \
-echo "*/30 21-23,0-3 * * * polybar-msg -p 1 action nightlight hook 1" >> tempcron && \
-crontab tempcron
+crontab -l > tempcron &&
+echo "XDG_RUNTIME_DIR=/run/user/[your user ID]" >> tempcron && echo "*/30 21-23,0-3 * * * polybar-msg -p 999 action nightlight hook 1" >> tempcron && crontab tempcron && rm tempcron
 ```
-to:
-* copy your existing `crontab` to the `tempcron` file
-* append the `XDG_RUNTIME_DIR` environment variable that polybar uses for inter-process messaging (IPC). You can get it with `echo $XDG_RUNTIME_DIR`.
-* append the cron job. You can use [crontab guru](https://crontab.guru/) to write a crontab schedule expression. This example runs every half hour from 9 pm to 3 am every day. It calls [polybar-msg](https://polybar.readthedocs.io/en/stable/user/ipc.html) with the `pid` of the bar containing the module. The number `1` in the example is arbitrary; we just need a number there so the regex we use later to update the crontab will pick up the correct job. Here we're calling `hook 1` to increase the night shift effect but you can easily add another cron to reverse the effect by calling `hook 2`.
-* todo
+This will:
+* either copy your existing `crontab` to the `tempcron` file or create it anew.
+* append the `XDG_RUNTIME_DIR` environment variable that polybar uses for inter-process messaging ([IPC](https://github.com/polybar/polybar/wiki/Module:-ipc)). You can get it with `echo $XDG_RUNTIME_DIR`. User IDs are listed in the `/etc/passwd` file.
+* append the cron job. You can use [crontab guru](https://crontab.guru/) to write a crontab schedule expression. This example runs every half hour from 9 pm to 3 am every day. It calls [polybar-msg](https://polybar.readthedocs.io/en/stable/user/ipc.html) with the `pid` of the bar containing the module. The number `999` in the example is arbitrary; we just need a number there so the regex we use to update the crontab will work. The cron job calls `hook 1` to increase the night shift effect but you can easily add another cron job to reverse the effect by calling `hook 2`. To test it out you can use `* * * * *` as the schedule expression, which will run every minute.
+* update the `crontab` with the contents of `tempcron`.
+* delete `tempcron`.
 
-
-or use `crontab -e` to add the 
+You can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see cron's output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described in [this section](https://wiki.archlinux.org/title/cron#Configuration).
