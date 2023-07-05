@@ -1,4 +1,10 @@
-### Usage
+ <div>   <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/usage_dark.png">
+        <img alt="usage" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/usage.png">
+    </picture></div>
+<!-- <a href="https://github.com/jamessouth/polybar-nightlight/wiki"> -->
+<!-- </a> -->
+
 After downloading the script, update the `displays` and `profiles` arrays as needed:
 * to get your displays, run `xrandr --listmonitors | awk '{print $4}' ORS=' '`
 * each [profile](https://askubuntu.com/questions/1003101/how-to-use-xrandr-gamma-for-gnome-night-light-like-usage) is a set of `red:green:blue` gamma output corrections
