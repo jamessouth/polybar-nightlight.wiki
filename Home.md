@@ -1,9 +1,9 @@
- <div>   <picture>
+<h3>
+	<picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/usage_dark.png">
         <img alt="usage" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/usage.png">
-    </picture></div>
-<!-- <a href="https://github.com/jamessouth/polybar-nightlight/wiki"> -->
-<!-- </a> -->
+    </picture>
+</h3>
 
 After downloading the script, update the `displays` and `profiles` arrays as needed:
 * to get your displays, run `xrandr --listmonitors | awk '{print $4}' ORS=' '`
