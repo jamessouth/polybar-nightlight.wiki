@@ -1,5 +1,5 @@
 ### Automate with cron
-You can automate this module with [cron](https://wiki.archlinux.org/title/cron) to change the gamma output profile on a schedule.
+You can automate this module with [cron](https://wiki.archlinux.org/title/cron) to change the gamma output profile on a schedule. You [may also be able](https://bbs.archlinux.org/viewtopic.php?pid=2099329#p2099329) to incorporate automatic [backlight](https://wiki.archlinux.org/title/backlight) adjustments if you want to reduce brightness at the same time.
 
 Check your `crontab` with `crontab -l`.
 
@@ -15,9 +15,9 @@ This will:
 * update the `crontab` with the contents of `tempcron`.
 * delete `tempcron`.
 
-You can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see cron's output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described in [this section](https://wiki.archlinux.org/title/cron#Configuration).
+You can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see `cron`'s output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described [here](https://wiki.archlinux.org/title/cron#Configuration). You can check your polybar PIDs with by running `top`, then `shift-l` (L) and typing in 'polybar' then 'enter'. 
 
-In your polybar launch script, replace the command you use to start your bar, which is something like this:
+In your polybar launch script, replace the command you use to start your bar, which should be something like this:
 ```bash
 polybar -q topbar &
 ```
@@ -28,7 +28,7 @@ crontab -l > cronhold; polybar -q topbar & jobs -p | xargs -I pid perl -pe "s/\d
 and restart your window manager or desktop environment to restart polybar. This will:
 * copy your existing `crontab` to the `cronhold` file
 * start your bar and grab its `PID`
-* pass the `PID` to `perl` as the `pid` variable, to replace the previous `PID` in the `crontab` copied to `cronhold`
-* copy this new result back to the `crontab`
+* pass the `PID` to `perl` as the `pid` variable, to replace the old `PID` in the `crontab`
+* overwrite the `crontab` with the result
 * delete `cronhold`
 
