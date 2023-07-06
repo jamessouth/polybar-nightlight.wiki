@@ -1,12 +1,10 @@
 ### Usage
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_a_dark.png">
-	<img alt="a" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_a.png">
-</picture>fter downloading the script, update the `displays` and `profiles` arrays as needed:
+	<img align="left" alt="a" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_a.png">
+</picture>
 
-* to get your displays, run `xrandr --listmonitors | awk '{print $4}' ORS=' '`
-* each [profile](https://askubuntu.com/questions/1003101/how-to-use-xrandr-gamma-for-gnome-night-light-like-usage) is a set of `red:green:blue` gamma output corrections
-
+fter downloading the script, update the `displays` and `profiles` arrays. To get your displays, run `xrandr --listmonitors | awk '{print $4}' ORS=' '`. Each [profile](https://askubuntu.com/questions/1003101/how-to-use-xrandr-gamma-for-gnome-night-light-like-usage) is a set of `red:green:blue` gamma output corrections.
 ```bash
 #!/usr/bin/env bash
 
