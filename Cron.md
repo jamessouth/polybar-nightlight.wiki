@@ -1,5 +1,9 @@
-### Automate with cron
-You can automate this module with [cron](https://wiki.archlinux.org/title/cron) to change the gamma output profile on a schedule. You [may also be able](https://bbs.archlinux.org/viewtopic.php?pid=2099329#p2099329) to incorporate automatic [backlight](https://wiki.archlinux.org/title/backlight) adjustments if you want to reduce brightness at the same time.
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_y_dark.png">
+	<img align="left" alt="y" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_y.png">
+</picture>
+
+ou can automate this module with [cron](https://wiki.archlinux.org/title/cron) to change the gamma output profile on a schedule. You [may also be able](https://bbs.archlinux.org/viewtopic.php?pid=2099329#p2099329) to incorporate automatic [backlight](https://wiki.archlinux.org/title/backlight) adjustments if you want to reduce brightness at the same time.
 
 Check your `crontab` with `crontab -l`.
 
@@ -15,7 +19,19 @@ This will:
 * update the `crontab` with the contents of `tempcron`.
 * delete `tempcron`.
 
-You can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see `cron`'s output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described [here](https://wiki.archlinux.org/title/cron#Configuration). You can check your polybar PIDs with by running `top`, then `shift-l` (L) and typing in 'polybar' then 'enter'. 
+<p>&nbsp;</p>
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
+	<img align="center" alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
+</picture>
+<p>&nbsp;</p>
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_y_dark.png">
+	<img align="left" alt="y" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_y.png">
+</picture>
+
+ou can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see `cron`'s output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described [here](https://wiki.archlinux.org/title/cron#Configuration). You can check your polybar PIDs with by running `top`, then `shift-l` (L) and typing in 'polybar' then 'enter'. 
 
 In your polybar launch script, replace the command you use to start your bar, which should be something like this:
 ```bash

@@ -1,4 +1,3 @@
-### Usage
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_a_dark.png">
 	<img align="left" alt="a" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_a.png">
@@ -46,24 +45,27 @@ done
 echo "ind=${new_ind}" > "$config"
 echo "${new_prof}"
 ```
+<p>&nbsp;</p>
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
+	<img align="center" alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
+</picture>
+<p>&nbsp;</p>
 
-### In your `bar`:
-```ini
-modules-left/center/right = ... nightlight ... 
-enable-ipc = true
-```
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i_dark.png">
+	<img align="left" alt="i" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i.png">
+</picture>
 
-### In your `config`:
-```ini
-[module/nightlight]
-include-file = ~/.config/polybar/nightlight
-```
-
-In your `nightlight` module file/section:
+n your `bar`, place the `nightlight` module somewhere with the `modules-left/center/right` option. Make sure to activate `ipc` with `enable-ipc = true`. In your `config`, under the `[module/nightlight]` section, either include the following as a separate file with something like `include-file = ~/.config/polybar/nightlight` or insert it directly:
 ```ini
 type = custom/ipc
 
 #your formatting
+format-prefix = "nl "
+format-font = 1
+format-prefix-foreground = ${colors.black}
+format-foreground = ${colors.white}
 
 initial = 1
 
@@ -74,5 +76,18 @@ scroll-up = "#nightlight.hook.0"
 scroll-down = "#nightlight.hook.1"
 #also available: click-left/middle/right, double-click-left/right
 ```
-If you have set the `$XDG_DATA_HOME` environment variable, the script will maintain state there in a file called `nightlight`. If not, `~/.local/share/nightlight` is used as a fallback per the [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). To initialize the state file simply restart your window manager or desktop environment to restart polybar. This will silently error the first time since the file is `source`d before it exists but after that `ind` will be available and it will be ok. Click or scroll to move among your various `r:g:b` profiles in `nightlight.sh`. To reset the index on startup put `echo "ind=0" > "${XDG_DATA_HOME:-$HOME/.local/share}/nightlight"` in your startup file prior to starting polybar.
+
+<p>&nbsp;</p>
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
+	<img align="center" alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
+</picture>
+<p>&nbsp;</p>
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i_dark.png">
+	<img align="left" alt="i" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i.png">
+</picture>
+
+f you have set the `$XDG_DATA_HOME` environment variable, the script will maintain state there in a file called `nightlight`. If not, `~/.local/share/nightlight` is used as a fallback per the [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). To initialize the state file simply restart your window manager or desktop environment to restart polybar. This will silently error the first time since the file is `source`d before it exists but after that `ind` will be available and it will be ok. Click or scroll to move among your various `r:g:b` profiles in `nightlight.sh`. To reset the index on startup put `echo "ind=0" > "${XDG_DATA_HOME:-$HOME/.local/share}/nightlight"` in your startup file prior to the command that starts polybar.
 
