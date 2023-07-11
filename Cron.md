@@ -20,10 +20,12 @@ This will:
 * delete `tempcron`.
 
 <p>&nbsp;</p>
-<picture>
-	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
-	<img align="center" alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
-</picture>
+<div align="center">
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
+		<img alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
+	</picture>
+</div>
 <p>&nbsp;</p>
 
 <picture>
