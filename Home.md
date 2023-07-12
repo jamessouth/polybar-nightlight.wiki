@@ -55,7 +55,7 @@ echo "${new_prof}"
 <p>&nbsp;</p>
 
 <picture>
-	<source media="(prefers-color-scheme: dark),(all)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i_dark.png">
+	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i_dark.png">
 	<img align="left" alt="i" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i.png">
 </picture>
 
