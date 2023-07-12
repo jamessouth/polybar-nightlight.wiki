@@ -46,13 +46,28 @@ echo "ind=${new_ind}" > "$config"
 echo "${new_prof}"
 ```
 <p>&nbsp;</p>
+
 <div align="center">
 	<picture>
 		<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
 		<img alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
 	</picture>
 </div>
+
 <p>&nbsp;</p>
+
+
+
+<p align="center">
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div_dark.png">
+		<img alt="decorative divider" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/div.png">
+	</picture>
+</p>
+
+
+
+
 
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_i_dark.png">
