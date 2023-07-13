@@ -14,8 +14,8 @@ echo "XDG_RUNTIME_DIR=/run/user/[your user ID]" >> tempcron && echo "*/30 21-23,
 ```
 This will:
 * either copy your existing `crontab` to the `tempcron` file or create it anew.
-* append the `XDG_RUNTIME_DIR` environment variable that polybar uses for inter-process messaging ([IPC](https://github.com/polybar/polybar/wiki/Module:-ipc)). You can get it with `echo $XDG_RUNTIME_DIR`. User IDs are listed in the `/etc/passwd` file.
-* append the cron job. You can use [crontab guru](https://crontab.guru/) to write a crontab schedule expression. This example runs every half hour from 9 pm to 3 am every day. It calls [polybar-msg](https://polybar.readthedocs.io/en/stable/user/ipc.html) with the `pid` of the bar containing the module. The number `999` in the example is arbitrary; we just need a number there so the regex we use to update the crontab will work. The cron job calls `hook 1` to increase the night shift effect but you can easily add another cron job to reverse the effect by calling `hook 2`. To test it out you can use `* * * * *` as the schedule expression, which will run every minute.
+* append the `XDG_RUNTIME_DIR` environment variable that polybar uses for inter-process messaging ([IPC](https://github.com/polybar/polybar/wiki/Module:-ipc)). You can get it with `echo $XDG_RUNTIME_DIR`. User IDs are as listed in the `/etc/passwd` file.
+* append the cron job. You can use [crontab guru](https://crontab.guru/) to write a crontab schedule expression. This example runs every half hour from 9 pm to 3 am every day. It calls [polybar-msg](https://polybar.readthedocs.io/en/stable/user/ipc.html) with the `pid` of the bar containing the module. The number `999` in the example is arbitrary; we just need a number there so that the regex used to update the crontab will work. The cron job calls `hook 1` to increase the night shift effect but you can easily add another cron job to reverse the effect by calling `hook 2`. To test it out you can use `* * * * *` as the schedule expression, which will run every minute.
 * update the `crontab` with the contents of `tempcron`.
 * delete `tempcron`.
 
@@ -33,7 +33,7 @@ This will:
 	<img align="left" alt="y" src="https://raw.githubusercontent.com/jamessouth/polybar-nightlight/master/imgs/letter_y.png">
 </picture>
 
-ou can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see `cron`'s output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described [here](https://wiki.archlinux.org/title/cron#Configuration). You can check your polybar PIDs with by running `top`, then `shift-l` (L) and typing in 'polybar' then 'enter'. 
+ou can also edit your `crontab` with `crontab -e` to add these lines; you may have to set the `EDITOR` environment variable, e.g. with `export EDITOR="/usr/bin/vim"`. If you have any problems, you can see `cron`'s output with `journalctl -r` or `systemctl status [name of your cron service, e.g. cronie]` or set up email as described [here](https://wiki.archlinux.org/title/cron#Configuration). You can check your polybar PIDs by running `top`, then `shift-l` (L) and typing in 'polybar' then 'enter'. 
 
 In your polybar launch script, replace the command you use to start your bar, which should be something like this:
 ```bash
